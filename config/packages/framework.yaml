@@ -8,6 +8,10 @@ framework:
         save_path: '%kernel.project_dir%/var/sessions/%kernel.environment%'
         cookie_secure: auto
         cookie_samesite: lax
+        # Do not rely on php.ini to purge this directory
+        # (https://symfony.com/doc/current/session.html#configuring-garbage-collection)
+        gc_probability: 1
+        gc_divisor: 100
 
     #esi: true
     #fragments: true
